@@ -1,9 +1,5 @@
-#include <stdio.h>
-#include "esp_log.h"
-
-static const char *TAG = "MAIN";
+#include "display.h"
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Hello Word!");
 }
