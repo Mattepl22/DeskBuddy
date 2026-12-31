@@ -8,6 +8,8 @@
 #include "driver/spi_master.h"
 #include "esp_err.h"
 
+#define MAX_BYTE_DATA 128
+
 typedef struct
 {
     gpio_num_t led;
@@ -27,17 +29,26 @@ typedef struct
 
 typedef struct
 {
+    char cmd_buffer[MAX_BYTE_DATA];
+    char tx_buffer[MAX_BYTE_DATA];
+    char rx_buffer[MAX_BYTE_DATA];
+    spi_transaction_t transaction;
+} display_data_t;
+
+typedef struct
+{
     display_config_t config;
+    display_data_t data;
 } display_t;
 
 /********************************************************************
  *                     INIT FUNCTIONS
  ********************************************************************/
-esp_err_t display_init(display_t *d, spi_host_device_t host_id, spi_device_handle_t handle);
+esp_err_t display_init(display_t *d, spi_host_device_t host_id);
 
 /********************************************************************
  *                     DISPLAY FUNCTIONS
  ********************************************************************/
-esp_err_t display_draw(display_t *d);
+esp_err_t display_write(display_t *d, const char *command, const char *data);
 
 #endif
